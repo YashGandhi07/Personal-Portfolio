@@ -1,0 +1,551 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #000000;
+  --color-text-primary: #ffffff;
+  --color-text-muted: #949494;
+  --color-text-faint: #808080;
+  --font-family-display: var(--font-display), system-ui, sans-serif;
+  --font-family-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: #050505;
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.site-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 90% 70% at 12% 8%,
+    #1a2e3d 0%,
+    #0a0d0f 42%,
+    #050505 100%
+  );
+}
+
+.spotlight-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #0a0a0a;
+}
+
+.spotlight-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 6% 15%, rgba(255, 255, 255, 0.55), transparent 100%),
+    radial-gradient(1px 1px at 14% 42%, rgba(255, 255, 255, 0.35), transparent 100%),
+    radial-gradient(1px 1px at 22% 8%, rgba(255, 255, 255, 0.4), transparent 100%),
+    radial-gradient(1px 1px at 28% 65%, rgba(255, 255, 255, 0.3), transparent 100%),
+    radial-gradient(1px 1px at 35% 30%, rgba(255, 255, 255, 0.25), transparent 100%),
+    radial-gradient(1px 1px at 42% 78%, rgba(255, 255, 255, 0.3), transparent 100%),
+    radial-gradient(1px 1px at 50% 12%, rgba(255, 255, 255, 0.45), transparent 100%),
+    radial-gradient(1px 1px at 58% 55%, rgba(255, 255, 255, 0.3), transparent 100%),
+    radial-gradient(1px 1px at 65% 22%, rgba(255, 255, 255, 0.35), transparent 100%),
+    radial-gradient(1px 1px at 72% 70%, rgba(255, 255, 255, 0.25), transparent 100%),
+    radial-gradient(1px 1px at 80% 38%, rgba(255, 255, 255, 0.4), transparent 100%),
+    radial-gradient(1px 1px at 86% 15%, rgba(255, 255, 255, 0.3), transparent 100%),
+    radial-gradient(1px 1px at 92% 60%, rgba(255, 255, 255, 0.35), transparent 100%),
+    radial-gradient(1px 1px at 10% 88%, rgba(255, 255, 255, 0.25), transparent 100%),
+    radial-gradient(1px 1px at 47% 92%, rgba(255, 255, 255, 0.2), transparent 100%),
+    radial-gradient(1px 1px at 78% 90%, rgba(255, 255, 255, 0.25), transparent 100%);
+  opacity: 0.7;
+}
+
+.spotlight-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 45% at 50% 8%,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(255, 255, 255, 0.11) 35%,
+    rgba(255, 255, 255, 0.04) 58%,
+    transparent 80%
+  );
+}
+
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes grain-shift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-2%, -1%);
+  }
+  50% {
+    transform: translate(1%, 2%);
+  }
+  75% {
+    transform: translate(-1%, 1%);
+  }
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes icon-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slide-in-x {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.reveal-x {
+  opacity: 0;
+  animation: slide-in-x 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tap-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.tap-hint {
+  opacity: 0;
+  animation:
+    fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1300ms forwards,
+    tap-pulse 2.2s ease-in-out 2100ms infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tap-hint {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+@keyframes icon-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) rotate(-25deg);
+    filter: blur(6px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08) rotate(4deg);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: blur(0);
+  }
+}
+
+@keyframes icon-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(125, 196, 232, 0);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(125, 196, 232, 0.45);
+  }
+}
+
+.icon-badge {
+  opacity: 0;
+  animation-name: icon-pop, icon-glow;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1), ease-in-out;
+  animation-duration: 0.85s, 3s;
+  animation-iteration-count: 1, infinite;
+  animation-fill-mode: forwards, none;
+}
+
+.icon-badge-1 {
+  animation-delay: 0ms, 1500ms;
+}
+
+.icon-badge-2 {
+  animation-delay: 150ms, 1650ms;
+}
+
+.icon-badge-3 {
+  animation-delay: 300ms, 1800ms;
+}
+
+@keyframes word-fly-in {
+  0% {
+    opacity: 0;
+    transform: translate(var(--fx, 0px), var(--fy, 0px)) scale(0.8) rotate(var(--fr, 0deg));
+    filter: blur(9px);
+  }
+  55% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    filter: blur(0);
+  }
+}
+
+.word-flip {
+  display: inline-block;
+  opacity: 0;
+}
+
+@keyframes word-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes tap-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+.tap-ripple {
+  position: fixed;
+  z-index: 30;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(125, 196, 232, 0.35) 0%,
+    rgba(127, 216, 174, 0.16) 45%,
+    transparent 72%
+  );
+  animation: tap-ripple 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tap-ripple {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-badge,
+  .icon-badge-1,
+  .icon-badge-2,
+  .icon-badge-3 {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+    box-shadow: none;
+  }
+
+  .word-flip {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.icon-draw path,
+.icon-draw circle {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: icon-draw 0.5s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-x {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .icon-draw path,
+  .icon-draw circle {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+.grain-animate {
+  animation: grain-shift 8s steps(10) infinite;
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.float-badge {
+  animation: float-y 4s ease-in-out infinite;
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-spin-reverse {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-badge,
+  .orbit-anim {
+    animation: none !important;
+  }
+}
+
+@keyframes compile-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.compile-response {
+  animation: compile-rise 0.4s ease both;
+}
+
+.tcard {
+  position: relative;
+  background: #0b0b0b;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 1rem;
+  overflow: hidden;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.tcard::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(127, 216, 174, 0.55), transparent);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.tcard:hover {
+  border-color: #7fd8ae;
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -22px rgba(127, 216, 174, 0.35);
+}
+
+.tcard:hover::before {
+  opacity: 1;
+}
+
+.tcard:focus-visible {
+  outline: 2px solid #7fd8ae;
+  outline-offset: 4px;
+}
+
+.item-lift {
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.item-lift:hover {
+  transform: translateX(2px);
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.2rem 0.6rem;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  color: #a8b0ac;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.chip:hover {
+  border-color: rgba(127, 216, 174, 0.5);
+  color: #f5f2ec;
+}
+
+@keyframes scan-sweep {
+  0%,
+  100% {
+    top: 10%;
+    opacity: 0.9;
+  }
+  50% {
+    top: 86%;
+    opacity: 0.9;
+  }
+}
+
+.scan-line {
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  border-radius: 2px;
+  animation: scan-sweep 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-line {
+    animation: none;
+    top: 50%;
+  }
+}
+
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.28);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-blink {
+    animation: none;
+    opacity: 1;
+  }
+
+  .grain-animate {
+    animation: none;
+  }
+
+  .compile-response {
+    animation: none;
+  }
+
+  .tcard {
+    transition: border-color 0.2s ease;
+  }
+
+  .tcard:hover {
+    transform: none;
+  }
+}
