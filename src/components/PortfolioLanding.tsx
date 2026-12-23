@@ -403,7 +403,7 @@ export default function PortfolioLanding() {
               <span className="cursor-blink align-middle">_</span>
             </p>
 
-            <p className="mt-8 max-w-lg text-lg leading-relaxed text-[#a8b0ac] sm:text-xl">{bio}</p>
+            <p className="mt-8 max-w-xl whitespace-pre-line text-lg leading-relaxed text-[#a8b0ac] sm:text-xl">{bio}</p>
 
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <a

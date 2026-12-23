@@ -1,7 +1,7 @@
 import { CONTACT_EMAIL, RESUME_PATH, LINKEDIN_URL, GITHUB_URL } from "./contact";
 
 export const bio =
-  "CS + AI Student at Guelph, building AI-powered software that solves real problems.";
+  "CS + AI @ Guelph.\nEngineering intelligent systems, from idea to production.";
 
 export const education = {
   degree: "Honours Bachelor of Computing, AI Specialization (Co-op)",
@@ -54,9 +54,9 @@ export type ExperienceEntry = {
 export const experience: ExperienceEntry[] = [
   {
     company: "Embit Solutions",
-    title: "Software Systems Specialist",
+    title: "IT & Data Operations Co-op Student",
     category: "Software",
-    location: "Toronto, Ontario, Canada",
+    location: "Brampton, Ontario, Canada",
     dates: "Jan — Aug 2024",
     bullets: [
       "Supported internal software reporting systems by analyzing operational and financial data to identify reporting errors, data inconsistencies, and process gaps, improving the accuracy and reliability of system outputs used by multiple stakeholders.",
@@ -66,7 +66,7 @@ export const experience: ExperienceEntry[] = [
   },
   {
     company: "BizKol AI",
-    title: "Front End Developer",
+    title: "Front End Developer Intern",
     category: "Engineering",
     location: "Toronto, Ontario, Canada",
     dates: "May — Aug 2025",
@@ -77,7 +77,7 @@ export const experience: ExperienceEntry[] = [
   },
   {
     company: "ScarlettNova",
-    title: "Software Systems Analyst",
+    title: "Software Systems Analyst Intern",
     category: "Software",
     location: "Ottawa, Ontario, Canada",
     dates: "May — Aug 2026",
