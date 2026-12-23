@@ -1,7 +1,7 @@
 import { CONTACT_EMAIL, RESUME_PATH, LINKEDIN_URL, GITHUB_URL } from "./contact";
 
 export const bio =
-  "CS + AI @ Guelph.\nEngineering intelligent systems, from idea to production.";
+  "CS + AI @ Guelph.\nEngineering intelligent systems, scalable software, and the technology that connects them.";
 
 export const education = {
   degree: "Honours Bachelor of Computing, AI Specialization (Co-op)",
