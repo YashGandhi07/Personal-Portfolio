@@ -41,7 +41,7 @@ export default function Workspace() {
   const [entries, setEntries] = useState<TerminalEntry[]>([WELCOME]);
   const [history, setHistory] = useState<string[]>([]);
   const [termOpen, setTermOpen] = useState(true);
-  const [termHeight, setTermHeight] = useState(184);
+  const [termHeight, setTermHeight] = useState(136);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const entryId = useRef(0);
 
