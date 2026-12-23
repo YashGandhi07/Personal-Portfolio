@@ -24,7 +24,7 @@ function resolvePrompt(raw: string): PromptKey {
 
 function ResponseBody({ kind }: { kind: PromptKey }) {
   if (kind === "about") {
-    return <p className="text-[15px] leading-relaxed text-[#a8b0ac]">{bio}</p>;
+    return <p className="whitespace-pre-line text-[15px] leading-relaxed text-[#a8b0ac]">{bio}</p>;
   }
 
   if (kind === "experience") {
