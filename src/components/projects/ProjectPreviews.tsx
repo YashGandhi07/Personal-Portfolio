@@ -128,12 +128,52 @@ export function StockPredictorPreview() {
   );
 }
 
+function PipelinePreview({ stages, accent }: { stages: string[]; accent: string }) {
+  return (
+    <div
+      className="flex h-32 items-center justify-center gap-1 overflow-hidden rounded-lg px-1"
+      style={{
+        background: `radial-gradient(ellipse at 50% 0%, ${accent}1f, transparent 70%), #080a09`,
+        fontFamily: "var(--font-jetbrains-mono), ui-monospace, monospace",
+      }}
+    >
+      {stages.map((stage, i) => (
+        <span key={stage} className="flex items-center gap-1">
+          {i > 0 ? (
+            <span aria-hidden="true" style={{ color: accent }}>
+              →
+            </span>
+          ) : null}
+          <span
+            className="whitespace-nowrap rounded border px-1.5 py-1 text-[10px] text-[#f5f2ec]"
+            style={{ borderColor: `${accent}40`, background: `${accent}12` }}
+          >
+            {stage}
+          </span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+export function NorthflintPreview() {
+  return <PipelinePreview accent={BLUE} stages={["C++20", "FastAPI", "Postgres", "Next.js"]} />;
+}
+
+export function LyraPreview() {
+  return <PipelinePreview accent={PURPLE} stages={["Voice", "On-device model", "Action"]} />;
+}
+
 export const PREVIEWS: Record<string, () => ReactElement> = {
+  NORTHFLINT: NorthflintPreview,
+  LYRA: LyraPreview,
   "Face Access Control": FaceAccessPreview,
   "Stock-Direction Predictor": StockPredictorPreview,
 };
 
 export const STATUS: Record<string, string> = {
+  NORTHFLINT: "macOS · Windows",
+  LYRA: "On-device · iOS",
   "Face Access Control": "Real-time · camera",
   "Stock-Direction Predictor": "Deployed",
 };
