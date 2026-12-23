@@ -70,4 +70,4 @@ npm run lint     # ESLint
 
 ## 📫 Contact
 
-[Portfolio](https://yashgandhiportfoliowebsite.ca) · [LinkedIn](https://linkedin.com/in/yash-gandhi) · [Email](mailto:ygandhi@uoguelph.ca) · [GitHub](https://github.com/YashGandhi07)
+[Portfolio](https://yashgandhiportfoliowebsite.ca) · [LinkedIn](https://www.linkedin.com/in/yash-gandhi-796ba9332/) · [Email](mailto:ygandhi@uoguelph.ca) · [GitHub](https://github.com/YashGandhi07)
