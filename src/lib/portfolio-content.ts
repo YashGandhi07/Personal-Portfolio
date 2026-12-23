@@ -8,12 +8,51 @@ export const education = {
   school: "University of Guelph, School of Computer Science",
   location: "Toronto, Ontario, Canada",
   expected: "Expected April 2030",
+  minor: "Minor in Accounting",
+  gpa: "Major GPA 3.70 / 4.0",
 };
 
+export const leadership = [
+  {
+    org: "University of Guelph Robotics Team",
+    title: "Software Team Lead",
+    dates: "2026 — Present",
+    detail: "Obstacle detection for a student-built rover, tested across 4 sub-teams.",
+  },
+  {
+    org: "Google Developer Student Club (GDSC)",
+    title: "Developer Lead",
+    dates: "2025 — Present",
+  },
+];
+
+export const certifications = [
+  "Anthropic AI Fluency (2026)",
+  "Google Data Analytics (2025)",
+  "Meta Front-End Development (2025)",
+];
+
 export const skills = {
-  languages: ["Python", "Java", "C", "HTML", "CSS", "SQL", "R", "TypeScript"],
+  languages: [
+    "Python",
+    "Java",
+    "C",
+    "C++",
+    "TypeScript",
+    "JavaScript",
+    "Swift",
+    "SQL",
+    "Bash",
+    "R",
+    "HTML",
+    "CSS",
+  ],
   frameworks: [
     "React",
+    "React Native",
+    "NestJS",
+    "Spring Boot",
+    "PyTorch",
     "NumPy",
     "Pandas",
     "Matplotlib",
@@ -27,7 +66,21 @@ export const skills = {
     "Django",
     "Flask",
   ],
-  tools: ["Linux", "Git", "GitHub", "VS Code", "Excel", "Docker", "Vercel", "PostgreSQL"],
+  tools: [
+    "Linux",
+    "Git",
+    "GitHub",
+    "GitHub Actions",
+    "VS Code",
+    "Docker",
+    "AWS",
+    "Vercel",
+    "PostgreSQL",
+    "MySQL",
+    "MongoDB",
+    "CMake",
+    "Excel",
+  ],
 };
 
 export const roles = [
@@ -88,6 +141,18 @@ export const experience: ExperienceEntry[] = [
     ],
   },
   {
+    company: "VJDS International",
+    title: "Software Developer",
+    category: "Software",
+    location: "Edmonton, Alberta, Canada (Remote)",
+    dates: "Oct — Dec 2026",
+    bullets: [
+      "Engineered the Reverse Buying and Collective Buying modules end-to-end for a commerce platform, letting buyers request bids from suppliers and pool orders into group purchases, built in TypeScript (NestJS, Next.js, React Native) on a 9-person team.",
+      "Designed 23 REST APIs and 8 PostgreSQL tables, using row-level locking so an offer can never be accepted twice, PostGIS to find suppliers within a set radius, and an automated job that closes group buys and awards the top-voted supplier.",
+      "Shipped 11 web pages and 13 mobile screens from design docs and Figma prototypes, backed by 15 integration and 50+ unit tests in Vitest asserting correct behaviour under simultaneous requests.",
+    ],
+  },
+  {
     company: "University of Guelph",
     title: "Technical Career Coach",
     org: "Experiential Learning Hub",
@@ -102,12 +167,34 @@ export const experience: ExperienceEntry[] = [
   },
 ];
 
-export const projects = [
+export type Project = {
+  name: string;
+  description: string;
+  tags: string[];
+  repo?: string;
+};
+
+export const projects: Project[] = [
+  {
+    name: "NORTHFLINT",
+    description:
+      "Hardware intelligence platform streaming live CPU, memory, and NVIDIA GPU usage from paired macOS and Windows devices to a Next.js dashboard, with a multithreaded C++20 benchmarking engine and statistical testing to separate real performance changes from noise.",
+    tags: ["C++20", "FastAPI", "PostgreSQL", "Next.js"],
+    repo: "https://github.com/YashGandhi07/NORTHFLINT",
+  },
+  {
+    name: "LYRA",
+    description:
+      "Autonomous on-device AI assistant for iPhone and Mac that handles voice commands, automates daily tasks, and delivers personalized briefings, with a 340 ms median request-processing time and no external AI services.",
+    tags: ["Swift", "SwiftUI", "Foundation Models", "App Intents"],
+    repo: "https://github.com/YashGandhi07/LYRA",
+  },
   {
     name: "Face Access Control",
     description:
       "Live face recognition access control (detect → liveness → align → embed → match) with RetinaFace, ArcFace, and MiniFASNet, served via FastAPI.",
     tags: ["RetinaFace", "ArcFace", "MiniFASNet", "FastAPI"],
+    repo: "https://github.com/YashGandhi07/face-access-control",
   },
   {
     name: "Stock-Direction Predictor",

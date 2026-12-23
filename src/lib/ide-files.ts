@@ -1,252 +1,203 @@
-import { CONTACT_EMAIL, education, projects, roles, skills } from "./portfolio-content";
+import {
+  CONTACT_EMAIL,
+  GITHUB_URL,
+  LINKEDIN_URL,
+  RESUME_PATH,
+  bio,
+  certifications,
+  education,
+  experience,
+  leadership,
+  projects,
+  skills,
+} from "./portfolio-content";
 
-export type Segment = { text: string; className: string };
+export type Segment = { text: string; className: string; href?: string };
 export type SourceLine = { num: number; segments: Segment[] };
 
 export const mint = "text-[#7fd8ae]";
 export const blue = "text-[#7dc4e8]";
 export const purple = "text-[#c792ea]";
 export const gold = "text-[#e8c47d]";
+export const coral = "text-[#f0917f]";
 export const ink = "text-[#f5f2ec]";
-export const dim = "text-[#6b7470]";
+export const dim = "text-[#7d8783]";
 export const muted = "text-[#a8b0ac]";
 
-const README_LINES: SourceLine[] = [
-  { num: 1, segments: [{ text: "# Yash Gandhi", className: `${ink} font-bold` }] },
-  { num: 2, segments: [] },
-  {
-    num: 3,
-    segments: [{ text: "Software Engineer · University of Guelph", className: blue }],
-  },
-  { num: 4, segments: [] },
-  { num: 5, segments: [{ text: "## Education", className: `${ink} font-bold` }] },
-  { num: 6, segments: [] },
-  { num: 7, segments: [{ text: education.degree, className: `${ink} font-medium` }] },
-  {
-    num: 8,
-    segments: [{ text: `${education.school} · ${education.expected}`, className: dim }],
-  },
-  { num: 9, segments: [] },
-  { num: 10, segments: [{ text: "## Extracurriculars", className: `${ink} font-bold` }] },
-  { num: 11, segments: [] },
-  {
-    num: 12,
-    segments: [{ text: "Google Developer Student Club (GDSC)", className: dim }],
-  },
-  {
-    num: 13,
-    segments: [{ text: "Member", className: `${ink} font-medium` }],
-  },
-];
+export function seg(text: string, className: string = ink, href?: string): Segment {
+  return href ? { text, className, href } : { text, className };
+}
 
-function jsonArray(key: string, items: string[], trailingComma: boolean): Segment[] {
+/** Numbers a file's lines so content edits never need manual renumbering. */
+function toLines(rows: Segment[][]): SourceLine[] {
+  return rows.map((segments, i) => ({ num: i + 1, segments }));
+}
+
+const h1 = (text: string) => [seg("# ", dim), seg(text, `${ink} font-bold`)];
+const h2 = (text: string) => [seg("## ", dim), seg(text, `${blue} font-bold`)];
+const blank: Segment[] = [];
+
+const displayUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+
+const README_LINES = toLines([
+  h1("Yash Gandhi"),
+  ...bio.split("\n").map((line) => [seg("> ", mint), seg(line, muted)]),
+  blank,
+  h2("Education"),
+  [seg(education.school, ink)],
+  [seg(education.degree, muted)],
+  [seg(`${education.minor} · ${education.gpa} · ${education.expected}`, dim)],
+  blank,
+  h2("Leadership"),
+  ...leadership.map((l) => [
+    seg("- ", mint),
+    seg(l.title, ink),
+    seg(`, ${l.org} `, muted),
+    seg(`(${l.dates})`, dim),
+  ]),
+  blank,
+  h2("Certifications"),
+  ...certifications.map((c) => [seg("- ", mint), seg(c, muted)]),
+]);
+
+const PROJECTS_LINES = toLines([
+  h1("Projects"),
+  ...projects.flatMap((p) => [
+    blank,
+    h2(p.name),
+    [seg(p.description, muted)],
+    p.tags.flatMap((tag, i) => [
+      ...(i > 0 ? [seg(" ", dim)] : []),
+      seg(`\`${tag}\``, gold),
+    ]),
+    ...(p.repo
+      ? [[seg("[source](", dim), seg(displayUrl(p.repo), `${mint} underline`, p.repo), seg(")", dim)]]
+      : []),
+  ]),
+]);
+
+const EXPERIENCE_LINES = toLines([
+  [seg("import type ", purple), seg("{ Role } "), seg("from ", purple), seg('"./types"', mint), seg(";")],
+  blank,
+  [seg("export const ", purple), seg("experience", blue), seg(": Role[] = [")],
+  ...[...experience].reverse().flatMap((e) => [
+    [seg("  {")],
+    [seg("    company: ", muted), seg(`"${e.company}"`, mint), seg(",")],
+    [seg("    title: ", muted), seg(`"${e.title}"`, mint), seg(",")],
+    [seg("    dates: ", muted), seg(`"${e.dates}"`, gold), seg(",")],
+    [seg("    location: ", muted), seg(`"${e.location}"`, mint), seg(",")],
+    [seg("    highlights: [", muted)],
+    ...e.bullets.map((b) => [seg(`      "${b}"`, dim), seg(",")]),
+    [seg("    ],", muted)],
+    [seg("  },")],
+  ]),
+  [seg("];")],
+]);
+
+function jsonArray(key: string, items: string[], last: boolean): Segment[] {
   return [
-    { text: "  ", className: ink },
-    { text: `"${key}"`, className: blue },
-    { text: ": [", className: ink },
-    { text: items.map((item) => `"${item}"`).join(", "), className: mint },
-    { text: `]${trailingComma ? "," : ""}`, className: ink },
+    seg(`  "${key}"`, blue),
+    seg(": ["),
+    ...items.flatMap((item, i) => [
+      ...(i > 0 ? [seg(", ", dim)] : []),
+      seg(`"${item}"`, mint),
+    ]),
+    seg(last ? "]" : "],"),
   ];
 }
 
-const SKILLS_LINES: SourceLine[] = [
-  { num: 1, segments: [{ text: "{", className: ink }] },
-  { num: 2, segments: jsonArray("languages", skills.languages, true) },
-  { num: 3, segments: jsonArray("frameworks", skills.frameworks, true) },
-  { num: 4, segments: jsonArray("tools", skills.tools, false) },
-  { num: 5, segments: [{ text: "}", className: ink }] },
+const SKILLS_LINES = toLines([
+  [seg("{")],
+  jsonArray("languages", skills.languages, false),
+  jsonArray("frameworks", skills.frameworks, false),
+  jsonArray("tools", skills.tools, true),
+  [seg("}")],
+]);
+
+const shellVar = (name: string, value: string, href?: string): Segment[] => [
+  seg(`${name}=`, purple),
+  seg('"', mint),
+  seg(value, href ? `${mint} underline` : mint, href),
+  seg('"', mint),
 ];
 
-const EXPERIENCE_LINES: SourceLine[] = [
-  { num: 1, segments: [{ text: "interface Role {", className: purple }] },
-  { num: 2, segments: [{ text: "  title: string;", className: muted }] },
-  { num: 3, segments: [{ text: "  org: string;", className: muted }] },
-  { num: 4, segments: [{ text: "  dates: string;", className: muted }] },
-  { num: 5, segments: [{ text: "}", className: purple }] },
-  { num: 6, segments: [] },
-  {
-    num: 7,
-    segments: [
-      { text: "const ", className: purple },
-      { text: "experience", className: ink },
-      { text: ": Role[] = [", className: ink },
-    ],
-  },
-  ...roles.flatMap((role, i): SourceLine[] => {
-    const base = 8 + i * 5;
-    return [
-      { num: base, segments: [{ text: "  {", className: ink }] },
-      {
-        num: base + 1,
-        segments: [
-          { text: "    title: ", className: ink },
-          { text: `"${role.title}",`, className: mint },
-        ],
-      },
-      {
-        num: base + 2,
-        segments: [
-          { text: "    org: ", className: ink },
-          { text: `"${role.org}",`, className: mint },
-        ],
-      },
-      {
-        num: base + 3,
-        segments: [
-          { text: "    dates: ", className: ink },
-          { text: `"${role.dates}",`, className: mint },
-        ],
-      },
-      { num: base + 4, segments: [{ text: "  },", className: ink }] },
-    ];
-  }),
-  { num: 8 + roles.length * 5, segments: [{ text: "];", className: ink }] },
+const CONTACT_LINES = toLines([
+  [seg("#!/usr/bin/env bash", dim)],
+  [seg("# press Run, or type ./contact.sh in the terminal", dim)],
+  blank,
+  shellVar("EMAIL", CONTACT_EMAIL, `mailto:${CONTACT_EMAIL}`),
+  shellVar("LINKEDIN", displayUrl(LINKEDIN_URL), LINKEDIN_URL),
+  shellVar("GITHUB", displayUrl(GITHUB_URL), GITHUB_URL),
+  shellVar("LOCATION", education.location),
+  blank,
+  [seg("OPEN_TO_OPPORTUNITIES=", purple), seg("true", blue)],
+  blank,
+  [seg("echo ", blue), seg('"Say hi: $EMAIL"', mint)],
+]);
+
+/** What `./contact.sh` prints when it runs. */
+export const CONTACT_OUTPUT: Segment[][] = [
+  [seg("email     ", dim), seg(CONTACT_EMAIL, `${mint} underline`, `mailto:${CONTACT_EMAIL}`)],
+  [seg("linkedin  ", dim), seg(displayUrl(LINKEDIN_URL), `${mint} underline`, LINKEDIN_URL)],
+  [seg("github    ", dim), seg(displayUrl(GITHUB_URL), `${mint} underline`, GITHUB_URL)],
+  [seg("location  ", dim), seg(education.location, muted)],
+  [seg(`Say hi: ${CONTACT_EMAIL}`, ink)],
 ];
 
-const PROJECTS_LINES: SourceLine[] = [
-  { num: 1, segments: [{ text: "[", className: ink }] },
-  ...projects.flatMap((project, i): SourceLine[] => {
-    const base = 2 + i * 4;
-    const isLast = i === projects.length - 1;
-    return [
-      { num: base, segments: [{ text: "  {", className: ink }] },
-      {
-        num: base + 1,
-        segments: [
-          { text: '    "name": ', className: ink },
-          { text: `"${project.name}",`, className: blue },
-        ],
-      },
-      {
-        num: base + 2,
-        segments: [
-          { text: '    "description": ', className: ink },
-          { text: `"${project.description}"`, className: mint },
-        ],
-      },
-      {
-        num: base + 3,
-        segments: [{ text: isLast ? "  }" : "  },", className: ink }],
-      },
-    ];
-  }),
-  { num: 2 + projects.length * 4, segments: [{ text: "]", className: ink }] },
-];
-
-const CONTACT_LINES: SourceLine[] = [
-  { num: 1, segments: [{ text: "#!/bin/bash", className: dim }] },
-  { num: 2, segments: [] },
-  {
-    num: 3,
-    segments: [
-      { text: "EMAIL=", className: purple },
-      { text: `"${CONTACT_EMAIL}"`, className: mint },
-    ],
-  },
-  {
-    num: 4,
-    segments: [
-      { text: "LINKEDIN=", className: purple },
-      { text: '"linkedin.com/in/yash-gandhi"', className: mint },
-    ],
-  },
-  {
-    num: 5,
-    segments: [
-      { text: "GITHUB=", className: purple },
-      { text: '"github.com/YashGandhi07"', className: mint },
-    ],
-  },
-  {
-    num: 6,
-    segments: [
-      { text: "LOCATION=", className: purple },
-      { text: `"${education.location}"`, className: mint },
-    ],
-  },
-  { num: 7, segments: [] },
-  {
-    num: 8,
-    segments: [
-      { text: "open_to_opportunities=", className: purple },
-      { text: "true", className: blue },
-    ],
-  },
-];
-
-export type FileKey = "readme" | "skills" | "experience" | "projects" | "contact";
+export type FileKey =
+  | "readme"
+  | "projects"
+  | "experience"
+  | "skills"
+  | "contact"
+  | "resume";
 
 export function totalChars(lines: SourceLine[]): number {
   return lines.reduce(
     (sum, line) =>
-      sum + line.segments.reduce((lineSum, seg) => lineSum + seg.text.length, 0),
+      sum + line.segments.reduce((lineSum, s) => lineSum + s.text.length, 0),
     0
   );
 }
 
-export const EXPLORER_FILES: Record<
-  FileKey,
-  {
-    name: string;
-    route: string;
-    badge: string;
-    color: string;
-    lang: string;
-    lines: SourceLine[];
-    total: number;
-  }
-> = {
-  readme: {
-    name: "README.md",
-    route: "/about",
-    badge: "MD",
-    color: "#7dc4e8",
-    lang: "Markdown",
-    lines: README_LINES,
-    total: totalChars(README_LINES),
-  },
-  skills: {
-    name: "skills.json",
-    route: "/skills",
-    badge: "JS",
-    color: "#e8c47d",
-    lang: "JSON",
-    lines: SKILLS_LINES,
-    total: totalChars(SKILLS_LINES),
-  },
-  experience: {
-    name: "experience.ts",
-    route: "/experience",
-    badge: "TS",
-    color: "#c792ea",
-    lang: "TypeScript",
-    lines: EXPERIENCE_LINES,
-    total: totalChars(EXPERIENCE_LINES),
-  },
-  projects: {
-    name: "projects.json",
-    route: "/projects",
-    badge: "JS",
-    color: "#e8c47d",
-    lang: "JSON",
-    lines: PROJECTS_LINES,
-    total: totalChars(PROJECTS_LINES),
-  },
-  contact: {
-    name: "contact.sh",
-    route: "/connect",
-    badge: "SH",
-    color: "#7fd8ae",
-    lang: "Shell Script",
-    lines: CONTACT_LINES,
-    total: totalChars(CONTACT_LINES),
-  },
+export type WorkspaceFile = {
+  name: string;
+  route: string;
+  badge: string;
+  color: string;
+  lang: string;
+  lines: SourceLine[];
+  total: number;
 };
 
-export const EXPLORER_ORDER: FileKey[] = [
-  "readme",
-  "skills",
-  "experience",
-  "projects",
-  "contact",
+function file(
+  name: string,
+  route: string,
+  badge: string,
+  color: string,
+  lang: string,
+  lines: SourceLine[]
+): WorkspaceFile {
+  return { name, route, badge, color, lang, lines, total: totalChars(lines) };
+}
+
+export const EXPLORER_FILES: Record<FileKey, WorkspaceFile> = {
+  readme: file("README.md", "/about", "MD", "#7fd8ae", "Markdown", README_LINES),
+  projects: file("projects.md", "/projects", "MD", "#7dc4e8", "Markdown", PROJECTS_LINES),
+  experience: file("experience.ts", "/experience", "TS", "#c792ea", "TypeScript", EXPERIENCE_LINES),
+  skills: file("skills.json", "/skills", "JS", "#e8c47d", "JSON", SKILLS_LINES),
+  contact: file("contact.sh", "/connect", "SH", "#7fd8ae", "Shell Script", CONTACT_LINES),
+  resume: file("resume.pdf", RESUME_PATH, "PDF", "#f0917f", "PDF", []),
+};
+
+export const EXPLORER_GROUPS: { label: string; files: FileKey[] }[] = [
+  { label: "portfolio", files: ["readme", "projects", "experience"] },
+  { label: "profile", files: ["skills", "contact", "resume"] },
 ];
+
+export const EXPLORER_ORDER: FileKey[] = EXPLORER_GROUPS.flatMap((g) => g.files);
+
+export function findFile(name: string): FileKey | undefined {
+  const wanted = name.trim().replace(/^\.\//, "").toLowerCase();
+  return EXPLORER_ORDER.find((key) => EXPLORER_FILES[key].name.toLowerCase() === wanted);
+}

@@ -2,7 +2,10 @@ import Anthropic from "@anthropic-ai/sdk";
 import {
   CONTACT_EMAIL,
   bio,
+  certifications,
   education,
+  experience,
+  leadership,
   projects,
   roles,
   skills,
@@ -39,7 +42,7 @@ Facts about Yash (this is the only information you know about him — never inve
 
 Bio: ${bio}
 
-Education: ${education.degree}, ${education.school}, ${education.location}. ${education.expected}.
+Education: ${education.degree}, ${education.school}, ${education.location}. ${education.expected}. ${education.minor}. ${education.gpa}.
 
 Skills:
 - Languages: ${skills.languages.join(", ")}
@@ -48,6 +51,12 @@ Skills:
 
 Experience:
 ${roles.map((r) => `- ${r.title} at ${r.org} (${r.dates}): ${r.detail}`).join("\n")}
+${experience.map((e) => `- ${e.title} at ${e.company} (${e.dates}, ${e.location}): ${e.bullets.join(" ")}`).join("\n")}
+
+Leadership:
+${leadership.map((l) => `- ${l.title}, ${l.org} (${l.dates})`).join("\n")}
+
+Certifications: ${certifications.join("; ")}
 
 Projects:
 ${projects.map((p) => `- ${p.name}: ${p.description}`).join("\n")}
