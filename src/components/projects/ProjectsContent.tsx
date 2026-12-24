@@ -151,6 +151,16 @@ export default function ProjectsContent() {
                     ))}
                   </div>
                 ) : null}
+
+                {project.demo ? (
+                  <a
+                    href={project.demo.href}
+                    className="mt-5 inline-block text-sm underline underline-offset-4"
+                    style={{ color: accent }}
+                  >
+                    {project.demo.label}
+                  </a>
+                ) : null}
               </div>
             </TiltCard>
           );
