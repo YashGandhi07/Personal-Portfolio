@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useMemo, useState } from "react";
 import {
   bio,
@@ -127,12 +128,12 @@ export default function CompileHero({ showBack = false }: { showBack?: boolean }
       style={{ fontFamily: "var(--font-display), Inter, system-ui, sans-serif" }}
     >
       {showBack ? (
-        <a
+        <Link
           href="/"
           className="absolute left-6 top-6 z-20 text-sm font-medium tracking-wide text-[#f5f2ec] transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:left-8 sm:top-8"
         >
           Back
-        </a>
+        </Link>
       ) : null}
 
       <div className="relative mx-auto flex min-h-screen max-w-5xl flex-col items-center px-6 pb-16 pt-24 sm:pt-28">

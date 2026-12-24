@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { RESUME_PATH, bio } from "@/lib/portfolio-content";
 import { NeuralNetBackground } from "./hud-effects";
@@ -16,9 +17,9 @@ export default function PortfolioLanding() {
       <NeuralNetBackground />
 
       <header className="relative flex items-center justify-between p-6 sm:px-8 sm:pt-8">
-        <a href="/" className={`${pill} px-5 py-2 text-sm`}>
+        <Link href="/" className={`${pill} px-5 py-2 text-sm`}>
           <ArrowLeft size={14} strokeWidth={2.5} /> Back
-        </a>
+        </Link>
         <a href={RESUME_PATH} target="_blank" rel="noopener noreferrer" className={`${pill} px-5 py-2 text-sm`}>
           View Resume <ArrowUpRight size={14} strokeWidth={2.5} />
         </a>
