@@ -4,8 +4,6 @@ on:
   push:
     branches: [main]
   pull_request:
-  schedule:
-    - cron: "17 10 * * *" # daily: new advisories appear without a code change
   workflow_dispatch:
 
 permissions:
@@ -21,7 +19,6 @@ env:
 jobs:
   check:
     name: Lint, types and build
-    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -43,24 +40,3 @@ jobs:
       - uses: actions/checkout@v7
       # Reads the lockfile only; nothing is installed.
       - run: npm audit --omit=dev --package-lock-only --audit-level=high
-
-  merge-dependency-updates:
-    name: Merge tested minor and patch updates
-    # Only Dependabot's grouped minor/patch branch; major versions wait for me.
-    if: >-
-      github.event_name == 'pull_request' &&
-      github.event.pull_request.user.login == 'dependabot[bot]' &&
-      github.actor == 'dependabot[bot]' &&
-      contains(github.head_ref, '/minor-and-patch-')
-    needs: [check, dependencies]
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: write
-      pull-requests: write
-    steps:
-      - run: gh pr merge "$PR_URL" --squash --match-head-commit "$HEAD_SHA"
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_URL: ${{ github.event.pull_request.html_url }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
