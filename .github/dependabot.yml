@@ -3,7 +3,14 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: monthly
+      interval: cron
+      cronjob: "27 11,23 * * *"
+    # Wait a week so a broken or hijacked release has time to be pulled.
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: chore
+      include: scope
     open-pull-requests-limit: 3
     groups:
       minor-and-patch:
@@ -12,3 +19,5 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    commit-message:
+      prefix: ci
