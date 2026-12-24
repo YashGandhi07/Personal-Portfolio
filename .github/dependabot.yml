@@ -4,7 +4,7 @@ updates:
     directory: /
     schedule:
       interval: cron
-      cronjob: "27 11,23 * * *"
+      cronjob: "27 11 * * *"
     # Wait a week so a broken or hijacked release has time to be pulled.
     cooldown:
       default-days: 7
