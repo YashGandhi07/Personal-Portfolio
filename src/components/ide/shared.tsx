@@ -46,7 +46,6 @@ export function renderTypedLines(lines: SourceLine[], revealed: number) {
 }
 
 export function useTypewriter(total: number, resetKey: string) {
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   void resetKey;
   return total;
 }
