@@ -24,10 +24,6 @@ My portfolio, built with Next.js as a small developer workspace instead of a sta
 
 [![Developer workspace with chat, file explorer, editor and terminal](docs/images/workspace.jpg)](https://yashgandhiportfoliowebsite.ca/browse)
 
-**Projects page redesign** (design concept)
-
-![Design concept for the Projects page with exploded CPU and GPU models](docs/images/projects-redesign-concept.png)
-
 ## Features
 
 - **Interactive workspace:** file explorer, tabbed editor, terminal and chat in one view. `Ctrl`/`Cmd` + `K` opens a command palette for files, pages and actions.
