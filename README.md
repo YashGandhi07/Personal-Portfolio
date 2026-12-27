@@ -32,13 +32,6 @@ A personal portfolio built with Next.js and presented as a small developer works
 
 ![Design concept for the Projects page with exploded CPU and GPU models](docs/images/projects-redesign-concept.png)
 
-**Mobile**
-
-<p>
-  <img src="docs/images/mobile-workspace.jpg" alt="Workspace terminal on a phone" width="300">
-  <img src="docs/images/mobile-projects.jpg" alt="Project cards on a phone" width="300">
-</p>
-
 ## Features
 
 - **Interactive workspace:** file explorer, tabbed editor, terminal and chat in one view. `Ctrl`/`Cmd` + `K` opens a command palette for files, pages and actions.
