@@ -68,6 +68,8 @@ npm run build    # production build
 npm run lint     # ESLint
 ```
 
+Parts of this site were built with AI assistance (Claude).
+
 ## 📫 Contact
 
 [Portfolio](https://yashgandhiportfoliowebsite.ca) · [LinkedIn](https://www.linkedin.com/in/yash-gandhi-796ba9332/) · [Email](mailto:ygandhi@uoguelph.ca) · [GitHub](https://github.com/YashGandhi07)
