@@ -24,10 +24,6 @@ A personal portfolio built with Next.js and presented as a small developer works
 
 ![Developer workspace with chat, file explorer, editor and terminal](docs/images/workspace.jpg)
 
-**Hardware viewer** (`/hardware.html`)
-
-![Exploded 3D model of a graphics card](docs/images/hardware-viewer.jpg)
-
 **Projects page redesign** (design concept)
 
 ![Design concept for the Projects page with exploded CPU and GPU models](docs/images/projects-redesign-concept.png)
