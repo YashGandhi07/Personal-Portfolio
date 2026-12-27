@@ -15,7 +15,7 @@ My personal website, designed as a working developer workspace. Visitors browse 
 - **Workspace:** a file explorer with tabbed files, a resizable terminal and a command palette (`Ctrl`/`Cmd` + `K`).
 - **Terminal:** real commands such as `ls`, `open`, `cat`, `projects` and `goto`, with tab completion and history. Type `help` for the full list.
 - **Chat:** answers questions about my work from the site's own content. If the chat service is unavailable, it falls back to built-in answers.
-- **Project pages:** previews of each project, and an interactive [3D view of a CPU and GPU](https://yashgandhiportfoliowebsite.ca/hardware.html).
+- **Project pages:** previews of each project, and an interactive 3D view of a CPU and GPU ([`public/hardware.html`](public/hardware.html)).
 - **One source of content:** projects, roles and skills live in one typed file that the pages, terminal and chat all read.
 
 ## Pages
