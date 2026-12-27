@@ -2,7 +2,7 @@
 
 My portfolio, built with Next.js as a small developer workspace instead of a standard landing page. You can explore my projects, experience and skills through a file tree, editor, terminal and chat panel, or read them as regular pages.
 
-**Website:** [https://yashgandhiportfoliowebsite.ca](https://yashgandhiportfoliowebsite.ca)
+### [yashgandhiportfoliowebsite.ca](https://yashgandhiportfoliowebsite.ca)
 
 [![CI](https://github.com/YashGandhi07/Personal-Portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/YashGandhi07/Personal-Portfolio/actions/workflows/ci.yml)
 
@@ -19,8 +19,6 @@ My portfolio, built with Next.js as a small developer workspace instead of a sta
 - [Credits](#credits)
 
 ## Preview
-
-Try it live at [yashgandhiportfoliowebsite.ca](https://yashgandhiportfoliowebsite.ca).
 
 **Workspace** (`/browse`)
 
