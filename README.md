@@ -28,9 +28,9 @@ A personal portfolio built with Next.js and presented as a small developer works
 
 ![Exploded 3D model of a graphics card](docs/images/hardware-viewer.jpg)
 
-**Projects** (`/projects`)
+**Projects page redesign** (design concept)
 
-![Project cards with architecture previews](docs/images/projects.jpg)
+![Design concept for the Projects page with exploded CPU and GPU models](docs/images/projects-redesign-concept.png)
 
 **Mobile**
 
