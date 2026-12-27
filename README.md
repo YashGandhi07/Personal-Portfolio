@@ -1,6 +1,6 @@
 # Yash Gandhi — Personal Portfolio
 
-A personal portfolio built with Next.js and presented as a small developer workspace. Projects, experience and skills can be explored through a file tree, editor, terminal and chat panel, or read as conventional pages.
+My portfolio, built with Next.js as a small developer workspace instead of a standard landing page. You can explore my projects, experience and skills through a file tree, editor, terminal and chat panel, or read them as regular pages.
 
 **Live site:** [yashgandhiportfoliowebsite.ca](https://yashgandhiportfoliowebsite.ca)
 
@@ -34,7 +34,7 @@ A personal portfolio built with Next.js and presented as a small developer works
 - **Terminal:** commands such as `ls`, `open`, `cat`, `projects`, `ask` and `goto`, with tab completion and history. `help` lists them all.
 - **Project explorer:** project cards with previews and technologies, plus a source view of each project in the editor.
 - **3D hardware visualizations:** CPU and GPU models that can be rotated, zoomed and separated into labelled parts.
-- **Chat:** answers questions about the portfolio, with a local fallback when the API is not configured.
+- **Chat:** answers questions about my work, with a local fallback when the API is not configured.
 - **Responsive layouts:** below 1024 px, the workspace shows one pane at a time with a tab bar.
 - **Reduced motion:** animations respect the `prefers-reduced-motion` setting.
 
@@ -86,7 +86,7 @@ public/
 
 ### Component organization
 
-Route files set page metadata and compose components. Most pages share `PageShell`, which provides the header and background. `Workspace.tsx` owns the open tabs, active pane and terminal history, and passes state and callbacks to the panes. Terminal parsing (`terminal-commands.ts`) and chat state (`useChat.ts`) are kept separate from the interface.
+I kept route files thin: they set page metadata and compose components. Most pages share `PageShell`, which provides the header and background. `Workspace.tsx` owns the open tabs, active pane and terminal history, and passes state and callbacks to the panes. Terminal parsing (`terminal-commands.ts`) and chat state (`useChat.ts`) live outside the interface components, so I can change either one without touching the layout.
 
 ### Data flow
 
@@ -102,16 +102,16 @@ flowchart LR
     fallback -->|API unavailable| chat
 ```
 
-To change a project, role or skill, edit `src/lib/portfolio-content.ts`. A new skill may also need an entry in `skill-icons.ts`.
+All of my content lives in `src/lib/portfolio-content.ts`. When I change a project, role or skill there, the pages, editor, terminal and chat all pick it up. A new skill may also need an entry in `skill-icons.ts`.
 
 ### Design decisions
 
-- **Typed content instead of a CMS.** Content is versioned with the code and checked by the compiler, and there is no database to run. The trade-off is that every content change needs a deployment.
-- **Static by default.** Most routes are prerendered. `/connect` renders per request because it reads a query parameter to choose its back link.
-- **The 3D viewer sits outside the React application.** Three.js is bundled into `hardware.html`, so no other page downloads it. The trade-off is that the viewer does not share the site's components or styles, and its bundled script is not covered by the type checker.
-- **Chat degrades to local answers.** If the endpoint is unavailable, keyword matching answers from the same content. These answers are less flexible but need no external service.
-- **In-memory rate limiting.** The endpoint allows 20 requests per IP address in 10 minutes. The count is kept per server instance and resets when an instance restarts, so it limits casual overuse but is not a strict quota. Use a shared store if a hard limit is needed.
-- **Self-hosted fonts.** Font files are in the repository, so builds do not depend on Google Fonts being reachable.
+- **Typed content instead of a CMS.** I keep content in TypeScript, so it is versioned with the code, checked by the compiler and needs no database. The cost is that every content change needs a deployment.
+- **Static by default.** Most routes are prerendered. `/connect` is the exception: it renders per request because it reads a query parameter to choose its back link.
+- **The 3D viewer sits outside the React application.** I bundled Three.js into `hardware.html`, so no other page downloads it. In exchange, the viewer does not share the site's components or styles, and the type checker does not cover its script.
+- **Chat degrades to local answers.** If the endpoint is unavailable, the panel answers by matching keywords against the same content. The answers are less flexible, but the chat still works without an external service.
+- **In-memory rate limiting.** The endpoint allows 20 requests per IP address in 10 minutes. The count is per server instance and resets on restart, so it limits casual overuse but is not a strict quota. A hard limit would need a shared store.
+- **Self-hosted fonts.** Google Fonts sometimes returned URLs that broke the Next.js build, so I moved the font files into the repository. Builds no longer depend on it.
 
 ## Getting Started
 
@@ -159,7 +159,7 @@ The key is read only on the server. Do not add the `NEXT_PUBLIC_` prefix, which 
 
 ## Testing and Quality
 
-Quality is enforced through static analysis and a full production build. The repository has no automated unit or end-to-end tests, so check interactive changes in a browser at desktop and mobile widths.
+I rely on static analysis and a full production build to catch problems. There are no automated unit or end-to-end tests yet, so interactive changes need a manual check in a browser at desktop and mobile widths.
 
 Run the same checks as CI before opening a pull request:
 
@@ -174,7 +174,7 @@ npm audit --omit=dev --package-lock-only --audit-level=high
 
 ## Deployment
 
-The site is hosted on [Vercel](https://vercel.com) with the default Next.js settings. Deployments are made with the Vercel CLI; pushing to `main` runs CI but does not deploy.
+I host the site on [Vercel](https://vercel.com) with the default Next.js settings and deploy with the Vercel CLI. Pushing to `main` runs CI but does not deploy.
 
 Link the directory once:
 
