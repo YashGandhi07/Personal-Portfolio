@@ -181,7 +181,7 @@ export const projects: Project[] = [
     description:
       "Hardware intelligence platform streaming live CPU, memory, and NVIDIA GPU usage from paired macOS and Windows devices to a Next.js dashboard, with a multithreaded C++20 benchmarking engine and statistical testing to separate real performance changes from noise.",
     tags: ["C++20", "FastAPI", "PostgreSQL", "Next.js"],
-    repo: "https://github.com/YashGandhi07/NORTHFLINT",
+    repo: "https://github.com/YashGandhi07/Hardware-Intelligence-Platform",
     demo: { label: "Explore a CPU and GPU in 3D", href: "/hardware.html" },
   },
   {
