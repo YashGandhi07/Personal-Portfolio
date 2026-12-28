@@ -136,6 +136,7 @@ The development server runs at `http://localhost:3000`. No environment variables
 | `npm run start` | Serve the production build |
 | `npm run lint` | Run ESLint; warnings fail the check |
 | `npm run typecheck` | Run the TypeScript compiler without output |
+| `npm test` | Run the unit tests |
 
 ## Environment Configuration
 
@@ -155,18 +156,19 @@ The key is read only on the server. Do not add the `NEXT_PUBLIC_` prefix, which 
 
 ## Testing and Quality
 
-I rely on static analysis and a full production build to catch problems. There are no automated unit or end-to-end tests yet, so interactive changes need a manual check in a browser at desktop and mobile widths.
+Static analysis, a full production build and a few unit tests for the chat endpoint's input and rate limit catch most problems. There are no end-to-end tests, so interactive changes need a manual check in a browser at desktop and mobile widths.
 
 Run the same checks as CI before opening a pull request:
 
 ```bash
 npm run lint
 npm run typecheck
+npm test
 npm run build
 npm audit --omit=dev --package-lock-only --audit-level=high
 ```
 
-[GitHub Actions](.github/workflows/ci.yml) runs them on every pull request and every push to `main`, in two jobs: one for linting, types and the build, and one that checks production dependencies for known vulnerabilities of high severity or above.
+[GitHub Actions](.github/workflows/ci.yml) runs them on every pull request and every push to `main`, in two jobs: one for linting, types, tests and the build, and one that checks production dependencies for known vulnerabilities of high severity or above.
 
 ## Deployment
 
