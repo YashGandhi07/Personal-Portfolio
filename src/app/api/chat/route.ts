@@ -1,4 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { isRateLimited, sanitizeHistory } from "@/lib/chat";
 import {
   CONTACT_EMAIL,
   bio,
@@ -15,26 +16,6 @@ export const runtime = "nodejs";
 
 const MODEL = "claude-opus-5";
 const MAX_TOKENS = 500;
-const MAX_HISTORY = 8;
-const MAX_MESSAGE_CHARS = 800;
-
-const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
-const RATE_LIMIT_MAX_REQUESTS = 20;
-const rateLimitBuckets = new Map<string, number[]>();
-
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const hits = (rateLimitBuckets.get(ip) ?? []).filter(
-    (t) => now - t < RATE_LIMIT_WINDOW_MS
-  );
-  if (hits.length >= RATE_LIMIT_MAX_REQUESTS) {
-    rateLimitBuckets.set(ip, hits);
-    return true;
-  }
-  hits.push(now);
-  rateLimitBuckets.set(ip, hits);
-  return false;
-}
 
 const SYSTEM_PROMPT = `You are the AI assistant embedded in Yash Gandhi's personal portfolio website. You answer visitor questions about Yash — his background, education, skills, projects, and how to get in touch.
 
@@ -69,28 +50,6 @@ Rules:
 - Speak about Yash in the third person, like a knowledgeable assistant — not as Yash himself.
 - Keep answers short: 1-4 sentences, plain text, no markdown formatting, no headers or bullet lists unless genuinely helpful for a list-shaped question.
 - Be warm but concise — this is a chat panel on a portfolio site, not an essay.`;
-
-type ChatMessage = { role: "user" | "assistant"; content: string };
-
-function sanitizeHistory(input: unknown): ChatMessage[] {
-  if (!Array.isArray(input)) return [];
-  const cleaned: ChatMessage[] = [];
-  for (const item of input) {
-    if (
-      item &&
-      typeof item === "object" &&
-      (item.role === "user" || item.role === "assistant") &&
-      typeof item.content === "string" &&
-      item.content.trim().length > 0
-    ) {
-      cleaned.push({
-        role: item.role,
-        content: item.content.slice(0, MAX_MESSAGE_CHARS),
-      });
-    }
-  }
-  return cleaned.slice(-MAX_HISTORY);
-}
 
 export async function POST(req: Request) {
   if (!process.env.ANTHROPIC_API_KEY) {
@@ -128,12 +87,15 @@ export async function POST(req: Request) {
   const readable = new ReadableStream({
     async start(controller) {
       try {
-        const stream = client.messages.stream({
-          model: MODEL,
-          max_tokens: MAX_TOKENS,
-          system: SYSTEM_PROMPT,
-          messages,
-        });
+        const stream = client.messages.stream(
+          {
+            model: MODEL,
+            max_tokens: MAX_TOKENS,
+            system: SYSTEM_PROMPT,
+            messages,
+          },
+          { signal: req.signal }
+        );
 
         for await (const event of stream) {
           if (
@@ -144,6 +106,7 @@ export async function POST(req: Request) {
           }
         }
       } catch (err) {
+        if (req.signal.aborted) return; // the visitor left
         console.error("chat stream error", err);
         controller.enqueue(
           encoder.encode(
@@ -151,7 +114,7 @@ export async function POST(req: Request) {
           )
         );
       } finally {
-        controller.close();
+        if (!req.signal.aborted) controller.close();
       }
     },
   });
