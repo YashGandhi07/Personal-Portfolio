@@ -97,7 +97,7 @@ export const projects: Project[] = [
       { name: "Your words", text: "Typed or spoken. Fixed rules read them first." },
       { name: "On-device model", text: "Apple's model helps only when the rules don't understand." },
       { name: "Your confirmation", text: "Every change is shown first, and can be undone." },
-      { name: "Encrypted storage", text: "Saved on the device, then synced when there is a connection." },
+      { name: "Encrypted storage", text: "Data is encrypted and stored locally, with optional synchronization through a self-hosted server." },
     ],
     decisions: [
       { title: "The model cannot act", text: "It may say what kind of request it is. Dates, times and amounts always come from your own words." },
