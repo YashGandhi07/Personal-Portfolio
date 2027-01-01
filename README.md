@@ -1,122 +1,56 @@
-# Yash Gandhi — Personal Portfolio
+# Yash Gandhi: Personal Portfolio
 
-My portfolio, built with Next.js as a small developer workspace instead of a standard landing page. You can explore my projects, experience and skills through a file tree, editor, terminal and chat panel, or read them as regular pages.
+My portfolio: one continuously scrolling page about my work in software engineering and AI, with an animated Toronto skyline.
 
 ### [yashgandhiportfoliowebsite.ca](https://yashgandhiportfoliowebsite.ca)
 
 [![CI](https://github.com/YashGandhi07/Personal-Portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/YashGandhi07/Personal-Portfolio/actions/workflows/ci.yml)
 
-## Contents
+![Homepage with the Toronto skyline at night](docs/images/home.jpg)
 
-- [Preview](#preview)
-- [Features](#features)
-- [Technology Stack](#technology-stack)
-- [Architecture](#architecture)
-- [Getting Started](#getting-started)
-- [Environment Configuration](#environment-configuration)
-- [Testing and Quality](#testing-and-quality)
-- [Deployment](#deployment)
-- [Credits](#credits)
+## Sections
 
-## Preview
+1. **Homepage:** a night photo of Toronto by [Benson Kua](https://commons.wikimedia.org/wiki/File:All_Lit_Up_(3030712069).jpg), extended to the left and relit. A small WebGL shader changes the light of the CN Tower and its reflection every ten seconds. The cursor makes ripples in the lake, and a click on the tower brings its next colour. "See how it works" redraws the picture as a blueprint with live readings from the running code.
+2. **Tech stack:** 50 floating logos, placed so that they never overlap on any screen width. Pointing at one draws lines to everything it was used with, and names the work.
+3. **Technical projects:** PersonalCloud, IntegrityCore, Avenure and NORTHFLINT, each with a picture. A card links to its repository, and "See how it works" opens a dialog with architecture, decisions and measured results.
+4. **Experience:** a timeline that draws itself while scrolling, across on large screens and downwards on small ones. The current position pulses.
+5. **Contact**
 
-**Workspace** (`/browse`)
-
-[![Developer workspace with chat, file explorer, editor and terminal](docs/images/workspace.jpg)](https://yashgandhiportfoliowebsite.ca/browse)
-
-## Features
-
-- **Interactive workspace:** file explorer, tabbed editor, terminal and chat in one view. `Ctrl`/`Cmd` + `K` opens a command palette for files, pages and actions.
-- **Terminal:** commands such as `ls`, `open`, `cat`, `projects`, `ask` and `goto`, with tab completion and history. `help` lists them all.
-- **Project explorer:** project cards with previews and technologies, plus a source view of each project in the editor.
-- **3D hardware visualizations:** CPU and GPU models that can be rotated, zoomed and separated into labelled parts.
-- **Chat:** answers questions about my work, with a local fallback when the API is not configured.
-- **Responsive layouts:** below 1024 px, the workspace shows one pane at a time with a tab bar.
-- **Reduced motion:** animations respect the `prefers-reduced-motion` setting.
-
-## Technology Stack
+## Technology
 
 | Technology | Purpose |
 |---|---|
-| Next.js 15 (App Router) | Routing, static prerendering and the chat API route |
-| React 19 | Workspace state and interactive components |
-| TypeScript (strict) | Typed content model and compile-time checks |
-| Tailwind CSS 4 | Utility styling; the workspace layout uses a dedicated stylesheet |
-| Framer Motion | Animation on the About Me page |
-| Three.js | WebGL rendering in the standalone hardware viewer |
-| Anthropic SDK | Streaming chat responses, called only from the server |
-| Lucide, React Icons | Interface and technology icons |
+| Next.js 15, React 19, TypeScript | One statically rendered page |
+| Tailwind CSS 4 | Styling |
+| GSAP, ScrollTrigger, Lenis | Entrances, split headings, magnetic buttons, scroll animations and smooth scrolling |
+| WebGL | The shader behind the skyline |
 
-## Architecture
-
-### Application structure
+## Structure
 
 ```text
 src/
-├── app/                        Routes, root layout, global styles, local fonts
-│   └── api/chat/route.ts       Streaming chat endpoint
-├── components/
-│   ├── workspace/              Explorer, editor, terminal, chat, command palette
-│   ├── ide/                    Shared page shell and styles
-│   ├── about/  connect/  experience/  projects/  skills/
-│   └── Hero3DRing.tsx          Navigation ring on /about
+├── app/                 The page, layout, global styles and font
+├── components/          One file per section, and the skyline
 └── lib/
-    ├── portfolio-content.ts    Projects, experience, skills, education
-    ├── ide-files.ts            Workspace files generated from that content
-    ├── skill-icons.ts          Icon and color for each skill
-    └── contact.ts              Contact links
-public/
-├── hardware.html               Self-contained 3D viewer
-└── models/                     CPU and GPU models (GLB)
+    ├── content.ts       Projects and experience
+    ├── tech.ts          Logos and the layout that keeps them apart
+    ├── contact.ts       Contact links
+    └── motion.ts        Reduced motion, visibility and scrolling helpers
+public/projects/         The four project pictures, in two sizes
+public/skyline/          The photo, a still of the finished picture, and the mask of what the tower lights
 ```
 
-| Route | Content | Rendering |
-|---|---|---|
-| `/` | Welcome screen | Static |
-| `/browse` | Developer workspace | Static |
-| `/about`, `/about-me` | Navigation ring and profile | Static |
-| `/projects`, `/experience`, `/skills` | Portfolio content | Static |
-| `/connect` | Contact details | Per request |
-| `/api/chat` | Chat responses | Per request |
-| `/hardware.html` | 3D viewer | Static file |
+## Design decisions
 
-### Component organization
+- **One light for tower and water.** A mask marks the tower, traced on the photo, and its reflection. The shader keeps their brightness and replaces the colour, so the reflection always matches. The photo's long exposure smoothed the lake, so the shader also draws the waves.
+- **Project pictures.** IntegrityCore is a still photograph. The others have a short silent loop that plays only on screen. The processor is a photograph. The devices are rendered in Blender: Avenure shows real app screens, PersonalCloud an illustration of synced files. The cloud is a photograph. Sources and licences are credited under the cards, and the edited pictures with CC BY-SA photos keep those licences.
+- **Logos in cells.** Each logo moves freely inside its own cell, so overlaps are impossible, and a test checks it at eight sizes.
+- **Reduced motion.** With `prefers-reduced-motion`, the page shows finished states without movement.
+- **Old links keep working.** The pages of the previous site redirect to the matching section.
 
-I kept route files thin: they set page metadata and compose components. Most pages share `PageShell`, which provides the header and background. `Workspace.tsx` owns the open tabs, active pane and terminal history, and passes state and callbacks to the panes. Terminal parsing (`terminal-commands.ts`) and chat state (`useChat.ts`) live outside the interface components, so I can change either one without touching the layout.
+## Getting started
 
-### Data flow
-
-```mermaid
-flowchart LR
-    content[portfolio-content.ts] --> pages[Pages]
-    content --> files[ide-files.ts] --> workspace[Editor and terminal]
-    content --> prompt[Chat API system prompt]
-    content --> fallback[Local chat answers]
-    chat[Chat panel] --> api["/api/chat"]
-    prompt --> api
-    api -->|streamed text| chat
-    fallback -->|API unavailable| chat
-```
-
-All of my content lives in `src/lib/portfolio-content.ts`. When I change a project, role or skill there, the pages, editor, terminal and chat all pick it up. A new skill may also need an entry in `skill-icons.ts`.
-
-### Design decisions
-
-- **Typed content instead of a CMS.** I keep content in TypeScript, so it is versioned with the code, checked by the compiler and needs no database. The cost is that every content change needs a deployment.
-- **Static by default.** Most routes are prerendered. `/connect` is the exception: it renders per request because it reads a query parameter to choose its back link.
-- **The 3D viewer sits outside the React application.** I bundled Three.js into `hardware.html`, so no other page downloads it. In exchange, the viewer does not share the site's components or styles, and the type checker does not cover its script.
-- **Chat degrades to local answers.** If the endpoint is unavailable, the panel answers by matching keywords against the same content. The answers are less flexible, but the chat still works without an external service.
-- **In-memory rate limiting.** The endpoint allows 20 requests per IP address in 10 minutes. The count is per server instance and resets on restart, so it limits casual overuse but is not a strict quota. A hard limit would need a shared store.
-- **Self-hosted fonts.** Google Fonts sometimes returned URLs that broke the Next.js build, so I moved the font files into the repository. Builds no longer depend on it.
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 20 or later (CI uses Node.js 24)
-- npm
-
-### Installation
+Node.js 22 or later. No environment variables are needed.
 
 ```bash
 git clone https://github.com/YashGandhi07/Personal-Portfolio.git
@@ -125,40 +59,7 @@ npm ci
 npm run dev
 ```
 
-The development server runs at `http://localhost:3000`. No environment variables are needed.
-
-### Commands
-
-| Command | Purpose |
-|---|---|
-| `npm run dev` | Start the development server |
-| `npm run build` | Create a production build |
-| `npm run start` | Serve the production build |
-| `npm run lint` | Run ESLint; warnings fail the check |
-| `npm run typecheck` | Run the TypeScript compiler without output |
-| `npm test` | Run the unit tests |
-
-## Environment Configuration
-
-There are no required variables.
-
-| Variable | Required | Purpose |
-|---|---|---|
-| `ANTHROPIC_API_KEY` | No | Enables generated chat responses. Without it, `/api/chat` returns `503` and the chat panel uses local answers. |
-
-For local development, set it in `.env.local`, which Git ignores:
-
-```bash
-ANTHROPIC_API_KEY=your-api-key
-```
-
-The key is read only on the server. Do not add the `NEXT_PUBLIC_` prefix, which would expose it to the browser. API usage is billed by the provider.
-
-## Testing and Quality
-
-Static analysis, a full production build and a few unit tests for the chat endpoint's input and rate limit catch most problems. There are no end-to-end tests, so interactive changes need a manual check in a browser at desktop and mobile widths.
-
-Run the same checks as CI before opening a pull request:
+The same checks as in CI:
 
 ```bash
 npm run lint
@@ -168,7 +69,7 @@ npm run build
 npm audit --omit=dev --package-lock-only --audit-level=high
 ```
 
-[GitHub Actions](.github/workflows/ci.yml) runs them on every pull request and every push to `main`, in two jobs: one for linting, types, tests and the build, and one that checks production dependencies for known vulnerabilities of high severity or above.
+There are no end-to-end tests, so interactive changes need a check in a browser at desktop and mobile widths.
 
 ## Deployment
 
@@ -200,10 +101,14 @@ To return to an earlier deployment:
 vercel rollback <deployment-url>
 ```
 
-To enable generated chat responses in production, run `vercel env add ANTHROPIC_API_KEY production` and deploy again.
-
 ## Credits
 
-- Fonts are distributed under the licenses in [`src/app/fonts/LICENSES.txt`](src/app/fonts/LICENSES.txt).
-- The hardware viewer includes [Three.js](https://threejs.org), used under the MIT License.
+- Space Grotesk and DM Mono are distributed under the licenses in [`src/app/fonts/LICENSES.txt`](src/app/fonts/LICENSES.txt).
+- Most technology logos come from [Devicon](https://devicon.dev) (MIT), [SVG Logos](https://github.com/gilbarbara/logos) (CC0), [VSCode Icons](https://github.com/vscode-icons/vscode-icons) (MIT) and [Simple Icons](https://simpleicons.org) (CC0). All logos belong to their owners.
 - Parts of this site were built with AI assistance.
+
+## Photo credit
+
+The skyline is adapted from [All Lit Up](https://commons.wikimedia.org/wiki/File:All_Lit_Up_(3030712069).jpg) by Benson Kua, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). The shore left of the stadium is made from other parts of the same photo, and the sky, colours and water were changed. The files in `public/skyline/` are shared under the same licence.
+
+The project pictures use two more photos, both cropped and recoloured: the [processor](https://commons.wikimedia.org/wiki/File:AMD_Ryzen_Threadripper_1920X_(Paul%27s_Hardware)_009.png) by Paul's Hardware, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), and the [cloud](https://commons.wikimedia.org/wiki/File:White_Cumulus_Clouds_against_Blue_Sky_(4).jpg) by Lance Vanlewen, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
