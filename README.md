@@ -105,7 +105,6 @@ vercel rollback <deployment-url>
 
 - Space Grotesk and DM Mono are distributed under the licenses in [`src/app/fonts/LICENSES.txt`](src/app/fonts/LICENSES.txt).
 - Most technology logos come from [Devicon](https://devicon.dev) (MIT), [SVG Logos](https://github.com/gilbarbara/logos) (CC0), [VSCode Icons](https://github.com/vscode-icons/vscode-icons) (MIT) and [Simple Icons](https://simpleicons.org) (CC0). All logos belong to their owners.
-- Parts of this site were built with AI assistance.
 
 ## Photo credit
 
