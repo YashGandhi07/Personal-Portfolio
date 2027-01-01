@@ -10,7 +10,7 @@ const TIMELINE = [
   { label: "Now", text: <>Pursuing <strong>Software Engineering + AI</strong> at the University of Guelph</>, date: "2025 \u2013 2030" },
   {
     label: "Next",
-    text: <>Building <ScrollLink to="#personalcloud" className="font-semibold text-white underline decoration-ice/70 underline-offset-4 transition-colors duration-200 hover:decoration-white">PersonalCloud</ScrollLink>, a Distributed Storage &amp; Sync Engine</>,
+    text: <>Building <strong>PersonalCloud</strong>, a Distributed Storage &amp; Sync Engine</>,
     date: "Spring 2027",
   },
   { label: "Later", text: <>Seeking a <strong className="whitespace-nowrap">Co-op</strong> in Software <span className="whitespace-nowrap">Engineering &amp; AI</span></>, date: "Summer 2027" },
@@ -39,7 +39,7 @@ export default function Hero() {
 
       <div data-hero-text className="relative mt-12 px-5 md:mt-0 md:pl-[5.4vw] md:pt-[calc(var(--u)*11)]">
         <div style={step(0)} className="enter flex items-center gap-4 md:gap-[calc(var(--u)*1.9)]">
-          <Image src="/headshot.webp" alt="Portrait of Yash Gandhi" width={512} height={640} priority sizes="(max-width: 767px) 84px, 11vw" className="size-[84px] shrink-0 rounded-full object-cover object-top md:size-[calc(var(--u)*9.3)]" />
+          <Image src="/headshot.jpg" alt="Portrait of Yash Gandhi" width={460} height={460} priority unoptimized className="size-[84px] shrink-0 rounded-full object-cover object-top md:size-[calc(var(--u)*9.3)]" />
           <div>
             <h1 className="whitespace-nowrap text-[clamp(1.6rem,7.6vw,2.5rem)] font-semibold leading-none tracking-[-0.035em] md:text-[max(2rem,calc(var(--u)*3.7))]">Yash Gandhi</h1>
             <p className="mt-2.5 flex items-center gap-2 text-[15px] text-zinc-300 md:mt-[calc(var(--u)*0.9)] md:gap-[calc(var(--u)*0.8)] md:text-[max(1rem,calc(var(--u)*1.5))]">
@@ -68,9 +68,9 @@ export default function Hero() {
         <ol className="relative isolate mt-8 grid [text-shadow:0_0_6px_#000,0_0_12px_#000] before:absolute before:-inset-x-10 before:-inset-y-4 before:-z-10 before:bg-black/90 before:blur-2xl max-sm:before:hidden sm:w-fit sm:grid-cols-[repeat(3,auto)] md:mt-[calc(var(--u)*2.9)]">
           {TIMELINE.map((t, i) => (
             <li key={t.label} style={step(4 + i * 2)} className="enter flex flex-col border-white/25 py-4 max-sm:first:pt-0 max-sm:not-first:border-t sm:px-[clamp(1rem,calc(var(--u)*1.9),1.75rem)] sm:py-0.5 sm:first:pl-0 sm:last:pr-0 sm:not-first:border-l">
-              <p data-decode className="font-mono text-[13px] uppercase leading-4 tracking-[0.18em] text-ice">{t.label}</p>
-              <p className="mb-3 mt-2.5 text-base leading-snug text-zinc-300 sm:w-[11.1em] sm:in-[li:nth-child(2)]:w-[12.3em] sm:text-[clamp(14px,calc(var(--u)*1.39),16px)] [&_strong]:font-semibold [&_strong]:text-white">{t.text}</p>
-              <p className="mt-auto font-mono text-[13px] leading-4 text-[#b4b4bd]">{t.date}</p>
+              <p data-decode className="font-mono text-sm uppercase leading-tight tracking-[0.18em] text-ice sm:text-[clamp(13px,calc(var(--u)*1.24),17px)]">{t.label}</p>
+              <p className="mb-3 mt-2.5 text-[17px] leading-snug text-zinc-300 sm:w-[11.1em] sm:in-[li:nth-child(2)]:w-[12.3em] sm:text-[clamp(15px,calc(var(--u)*1.5),21px)] [&_strong]:font-semibold [&_strong]:text-white">{t.text}</p>
+              <p className="mt-auto font-mono text-sm leading-tight text-[#b4b4bd] sm:text-[clamp(13px,calc(var(--u)*1.2),16px)]">{t.date}</p>
             </li>
           ))}
         </ol>
