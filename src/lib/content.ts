@@ -61,7 +61,7 @@ export const projects: Project[] = [
     image: "Equipment cabinets with orange and blue cables and red status lights",
     still: true,
     description: "Detects silent data corruption in Apache Cassandra through checksum verification.",
-    highlight: { value: "0 of 400 wrong", text: "in randomized fault-injection tests with the patch. Without it, 159 of 320 were." },
+    highlight: { value: "0 incorrect or missing", text: "results across 400 fault-injection tests." },
     badges: ["Java", "Apache Cassandra", "Data Integrity"],
     accent: "#fbbf24",
     architecture: [
@@ -76,7 +76,7 @@ export const projects: Project[] = [
       { title: "Damage real clusters", text: "A Python toolkit starts Cassandra, damages its files on purpose and checks every answer with its own parser." },
     ],
     metrics: [
-      { value: "0 of 400", text: "random faults gave wrong data with the patch; 159 of 320 did without it" },
+      { value: "0 of 400", text: "random faults gave wrong or missing data with the patch; 159 of 320 did without it" },
       { value: "1, not 3", text: "replicas hold the damage after a corrupted read" },
       { value: "40 of 40", text: "cycles of damage and recovery brought all data back" },
       { value: "~8%", text: "more CPU for a small read, the cost of checking" },
