@@ -185,13 +185,6 @@ export const projects: Project[] = [
     demo: { label: "Explore a CPU and GPU in 3D", href: "/hardware.html" },
   },
   {
-    name: "LYRA",
-    description:
-      "Prototype on-device AI assistant for iPhone and Mac that understands requests, checks them before anything can happen, and prepares briefings. Requests take a median of 340 ms on a Mac, with no external AI services. Actions are simulated.",
-    tags: ["Swift", "SwiftUI", "Foundation Models", "App Intents"],
-    repo: "https://github.com/YashGandhi07/LYRA",
-  },
-  {
     name: "Face Access Control",
     description:
       "Live face recognition access control (detect → liveness → align → embed → match) with RetinaFace, ArcFace, and MiniFASNet, served via FastAPI.",

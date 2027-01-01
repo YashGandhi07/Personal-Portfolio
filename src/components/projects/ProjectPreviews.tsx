@@ -160,20 +160,14 @@ export function NorthflintPreview() {
   return <PipelinePreview accent={BLUE} stages={["C++20", "FastAPI", "Postgres", "Next.js"]} />;
 }
 
-export function LyraPreview() {
-  return <PipelinePreview accent={PURPLE} stages={["Voice", "On-device model", "Checked plan"]} />;
-}
-
 export const PREVIEWS: Record<string, () => ReactElement> = {
   NORTHFLINT: NorthflintPreview,
-  LYRA: LyraPreview,
   "Face Access Control": FaceAccessPreview,
   "Stock-Direction Predictor": StockPredictorPreview,
 };
 
 export const STATUS: Record<string, string> = {
   NORTHFLINT: "macOS · Linux",
-  LYRA: "On-device · iOS",
   "Face Access Control": "Real-time · camera",
   "Stock-Direction Predictor": "Deployed",
 };
