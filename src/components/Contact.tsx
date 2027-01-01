@@ -3,7 +3,7 @@ import EmailLink from "./EmailLink";
 import ScrollLink from "./ScrollLink";
 import { External } from "./ui";
 
-const label = "mb-1 text-[13px] text-ice";
+const label = "mb-1 text-sm text-ice";
 const value = "text-[17px] text-zinc-200";
 const link = `${value} break-words underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:text-white hover:decoration-ice`;
 
@@ -39,7 +39,7 @@ export default function Contact() {
         </div>
       </section>
       <footer className="border-t border-line px-5 py-6 md:px-8">
-        <div className="mx-auto flex max-w-[1250px] flex-wrap items-center justify-between gap-3 text-sm text-[#8b8b94]">
+        <div className="mx-auto flex max-w-[1250px] flex-wrap items-center justify-between gap-3 text-sm text-[#b4b4bd]">
           <p>© Yash Gandhi</p>
           <p>
             Skyline: <External href="https://commons.wikimedia.org/wiki/File:All_Lit_Up_(3030712069).jpg" className="underline decoration-white/20 underline-offset-4 hover:text-white">photo by Benson Kua</External>, extended and relit,{" "}

@@ -90,12 +90,12 @@ export default function Motion() {
     // The timeline draws itself from one job to the next. Its line runs down on small screens.
     for (const [screen, axis] of [["(min-width: 64rem)", "scaleX"], ["(max-width: 63.99rem)", "scaleY"]]) {
       media.add(`${screen} and (prefers-reduced-motion: no-preference)`, () => {
-        const line = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: "[data-timeline]", start: "top 82%", end: "clamp(bottom 62%)", scrub: 0.6 } });
+        const line = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: "[data-timeline]", start: "top 82%", end: "clamp(bottom 84%)", scrub: 0.6 } });
         gsap.utils.toArray<HTMLElement>("[data-timeline] > li").forEach((job, i) => {
           line
             .from(job.querySelector("[data-segment]"), { [axis]: 0, duration: 1 }, i)
             .from(job.querySelector("[data-dot]"), { scale: 0.3, opacity: 0.25, duration: 0.4 }, axis === "scaleX" ? i + 0.3 : i)
-            .from(job.querySelectorAll("[data-detail]"), { opacity: 0.12, y: 14, duration: 0.5 }, axis === "scaleX" ? i + 0.25 : i);
+            .from(job.querySelectorAll("[data-detail]"), { opacity: 0.7, y: 14, duration: 0.5 }, axis === "scaleX" ? i + 0.25 : i);
         });
       });
     }

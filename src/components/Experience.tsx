@@ -20,12 +20,12 @@ export default function Experience() {
                   <span data-dot className={`relative mt-1.5 block size-3.5 rounded-full border-2 border-white lg:mt-0 ${job.current ? "bg-black" : "bg-white"}`} />
                 </div>
                 <div data-detail className={`lg:px-2 ${i % 2 ? "lg:row-start-4 lg:pt-6" : "lg:row-start-1 lg:self-end lg:pb-6"}`}>
-                  <h3 className="text-[15px] font-semibold leading-snug">{job.company}</h3>
-                  <p className="mt-1 text-[13px] leading-snug text-muted text-balance">{job.role}</p>
-                  <p className="mt-1.5 font-mono text-[12px] leading-4 text-[#8b8b94]">{job.focus}</p>
-                  <p className="mt-1.5 font-mono text-[12px] leading-4 text-[#8b8b94]">{job.dates}</p>
+                  <h3 className="text-[17px] font-semibold leading-snug">{job.company}</h3>
+                  <p className="mt-1 text-[15px] leading-snug text-zinc-300 text-balance">{job.role}</p>
+                  <p className="mt-1.5 font-mono text-[13px] leading-[1.15rem] text-[#b4b4bd] text-balance">{job.focus}</p>
+                  <p className="mt-1.5 font-mono text-[13px] leading-[1.15rem] text-[#b4b4bd]">{job.dates}</p>
                 </div>
-                <p data-detail className="mt-2.5 font-mono text-[10px] uppercase leading-4 tracking-[0.16em] text-[#8b8b94] lg:row-start-3 lg:mt-2">{job.industry}</p>
+                <p data-detail className="mt-2.5 font-mono text-[12px] uppercase leading-4 tracking-[0.1em] text-[#b4b4bd] lg:row-start-3 lg:mt-2">{job.industry}</p>
               </li>
             );
           })}

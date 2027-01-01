@@ -105,11 +105,11 @@ export default function TechStack() {
                 setActive(i);
               }}
             >
-              <div className="floating depth size-full transition-opacity duration-500" style={{ opacity: lit.has(i) ? 1 : works.length ? 0.16 : [0.7, 0.85, 0.6, 0.78, 0.55][i % 5], "--depth": 4 + ((i * 3) % 5) * 2, animationDuration: `${3.2 + (i % 7) * 0.42}s`, animationDelay: `${-(i % 9) * 0.83}s` } as CSSProperties}>
-                <div className="group relative grid size-full place-items-center rounded-2xl border border-white/8 bg-white/4 shadow-[0_4px_20px_rgb(0_0_0/0.3)] transition duration-300 ease-out hover:scale-120 hover:border-white/20 hover:bg-[#17171c]">
+              <div className="floating depth size-full transition-opacity duration-500" style={{ opacity: lit.has(i) ? 1 : works.length ? 0.25 : 1, "--depth": 4 + ((i * 3) % 5) * 2, animationDuration: `${3.2 + (i % 7) * 0.42}s`, animationDelay: `${-(i % 9) * 0.83}s` } as CSSProperties}>
+                <div className="group relative grid size-full place-items-center rounded-2xl border border-white/15 bg-white/8 shadow-[0_4px_20px_rgb(0_0_0/0.3)] transition duration-300 ease-out hover:scale-120 hover:border-white/20 hover:bg-[#17171c]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={tech.file} alt={tech.name} loading="lazy" draggable={false} className="size-[56%] object-contain" />
-                  <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-full mt-1.5 -translate-x-1/2 whitespace-nowrap rounded-md border border-line bg-card px-2 py-0.5 text-[11px] font-medium opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                  <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-full mt-1.5 -translate-x-1/2 whitespace-nowrap rounded-md border border-line bg-card px-2 py-0.5 text-[13px] font-medium opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                     {tech.name}
                   </span>
                   {usedIn(tech.name).length ? <span className="sr-only">, used in {usedIn(tech.name).join(", ")}</span> : null}

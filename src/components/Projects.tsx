@@ -157,7 +157,7 @@ function Modal({ project, onClose }: { project: Project; onClose: () => void }) 
               ))}
             </ul>
           </section>
-          <p className="border-t border-line pt-5 text-sm text-[#8b8b94]">{project.note}</p>
+          <p className="border-t border-line pt-5 text-sm text-[#b4b4bd]">{project.note}</p>
         </div>
       </div>
     </dialog>

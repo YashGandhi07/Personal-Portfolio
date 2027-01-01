@@ -20,7 +20,7 @@ export function Icon({ name, className = "size-[1.1em]" }: { name: keyof typeof 
 export function Heading({ label, title, text, center = false }: { label?: string; title: string; text?: string; center?: boolean }) {
   return (
     <div className={center ? "text-center" : ""}>
-      {label ? <p data-reveal className="mb-3 font-mono text-[12px] uppercase leading-4 tracking-[0.3em] text-[#8b8b94]">{label}</p> : null}
+      {label ? <p data-reveal className="mb-3 font-mono text-[12px] uppercase leading-4 tracking-[0.3em] text-[#b4b4bd]">{label}</p> : null}
       <h2 data-split className={`font-semibold leading-tight ${label ? "text-[clamp(1.8rem,2.45vw,2.2rem)] tracking-[-0.03em]" : "text-[clamp(1.6rem,2.4vw,2rem)] tracking-[-0.02em]"}`}>{title}</h2>
       {text ? <p data-reveal className={`text-base text-muted text-pretty ${label ? "mt-3" : "mt-2"}`}>{text}</p> : null}
     </div>
