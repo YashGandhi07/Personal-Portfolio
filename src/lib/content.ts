@@ -9,6 +9,8 @@ export type Project = {
   /** A photo without a moving version. */
   still?: boolean;
   description: string;
+  /** Shown on the card. */
+  highlight: { value: string; text: string };
   badges: string[];
   /** Colour of the badges. */
   accent: string;
@@ -28,6 +30,7 @@ export const projects: Project[] = [
     tagline: "Secure Cloud Synchronization Platform",
     image: "A silver MacBook and an iPhone showing the same list of files, with a cloud above them",
     description: "Synchronizes files across devices, resolves conflicting changes and restores previous versions.",
+    highlight: { value: "107,432 requests", text: "from 100 simulated devices in a 45-minute local test. All succeeded, and no confirmed change was lost." },
     badges: ["Python", "Supabase", "Distributed Systems"],
     accent: "#93c5fd",
     architecture: [
@@ -58,6 +61,7 @@ export const projects: Project[] = [
     image: "Equipment cabinets with orange and blue cables and red status lights",
     still: true,
     description: "Detects silent data corruption in Apache Cassandra through checksum verification.",
+    highlight: { value: "0 of 400 wrong", text: "in randomized fault-injection tests with the patch. Without it, 159 of 320 were." },
     badges: ["Java", "Apache Cassandra", "Data Integrity"],
     accent: "#fbbf24",
     architecture: [
@@ -86,6 +90,7 @@ export const projects: Project[] = [
     tagline: "AI-Driven Personal Management Platform",
     image: "Two iPhones showing the Today and Health screens of Avenure",
     description: "A private personal management platform for iPhone and Mac that brings together scheduling, focus, health and spending with on-device AI.",
+    highlight: { value: "AI on your device", text: "Requests are understood on the iPhone or Mac, and saved data is encrypted there." },
     badges: ["Swift", "SwiftUI", "On-Device AI"],
     accent: "#bef264",
     architecture: [
@@ -114,6 +119,7 @@ export const projects: Project[] = [
     tagline: "Hardware Intelligence Platform",
     image: "Close-up of a processor installed on a black motherboard",
     description: "A cross-platform system for CPU benchmarking, hardware monitoring and performance analysis.",
+    highlight: { value: "Cross-platform", text: "C++ CPU benchmarks and live hardware monitoring, tested on macOS and Linux." },
     badges: ["Python", "Hardware Monitoring", "Performance Engineering"],
     accent: "#c4b5fd",
     architecture: [

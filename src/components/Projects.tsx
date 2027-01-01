@@ -61,8 +61,12 @@ function Card({ project, onOpen }: { project: Project; onOpen: () => void }) {
           <External href={project.repo} className="outline-none after:absolute after:inset-0">{project.name}</External>
         </h3>
         <p className="mt-1.5 text-[15px] leading-snug text-zinc-200">{project.tagline}</p>
-        <p className="mb-6 mt-3 text-[15px] leading-relaxed text-muted text-pretty">{project.description}</p>
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+        <p className="mb-5 mt-3 text-[15px] leading-relaxed text-muted text-pretty">{project.description}</p>
+        <div className="mb-6 mt-auto border-t border-white/10 pt-4">
+          <p className="text-[22px] font-semibold leading-tight tabular-nums tracking-[-0.02em]">{project.highlight.value}</p>
+          <p className="mt-1 text-[15px] leading-snug text-zinc-300 text-pretty">{project.highlight.text}</p>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
           <Badges project={project} />
           <button type="button" aria-haspopup="dialog" aria-label={`See how ${project.name} works`} onClick={onOpen} className="relative z-1 -my-2 py-2 text-[13px] text-zinc-300 underline decoration-white/25 underline-offset-4 transition-colors duration-200 hover:text-white hover:decoration-white">
             See how it works
