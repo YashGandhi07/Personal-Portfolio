@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_PATH } from "@/lib/contact";
+import { GITHUB_URL, LINKEDIN_URL, RESUME_PATH } from "@/lib/contact";
 import ScrollLink from "./ScrollLink";
+import EmailLink from "./EmailLink";
 import Skyline from "./Skyline";
 import { External, Icon } from "./ui";
 
@@ -58,7 +59,7 @@ export default function Hero() {
         </p>
 
         <div style={step(3)} className="enter relative z-10 mt-6 flex flex-wrap gap-2 md:mt-[calc(var(--u)*2.7)] md:gap-[calc(var(--u)*1)]">
-          <a data-magnet href={`mailto:${CONTACT_EMAIL}`} className={`${solid} ${button}`}>Email me <Icon name="arrow" /></a>
+          <EmailLink magnet className={`${solid} ${button}`}>Email me <Icon name="arrow" /></EmailLink>
           <External magnet href={GITHUB_URL} className={`${outline} ${button}`}>GitHub <Icon name="branch" /></External>
           <External magnet href={LINKEDIN_URL} className={`${outline} ${button}`}>LinkedIn <Icon name="external" /></External>
         </div>

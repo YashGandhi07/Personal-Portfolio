@@ -1,4 +1,5 @@
 import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/contact";
+import EmailLink from "./EmailLink";
 import ScrollLink from "./ScrollLink";
 import { External } from "./ui";
 
@@ -20,7 +21,7 @@ export default function Contact() {
           <dl className="space-y-7 md:pl-8">
             <div data-reveal>
               <dt className={label}>Email</dt>
-              <dd><a href={`mailto:${CONTACT_EMAIL}`} className={link}>{CONTACT_EMAIL}</a></dd>
+              <dd><EmailLink className={link}>{CONTACT_EMAIL}</EmailLink></dd>
             </div>
             <div data-reveal>
               <dt className={label}>LinkedIn</dt>
