@@ -146,11 +146,11 @@ export type Job = {
   current?: boolean;
 };
 
-/** Oldest first. From the résumé of December 2026; Embit Solutions from the previous version of this site. */
+/** Oldest first. From the résumé of December 2026. */
 export const jobs: Job[] = [
-  { company: "Embit Solutions", role: "IT & Data Operations Co-op Student", focus: "Reporting & Data Quality", industry: "Data & IT", dates: "Jan \u2013 Aug 2024" },
   { company: "Bizkol AI", role: "GTM Engineer", focus: "AI Outreach Workflows", industry: "Influencer Marketing", dates: "May \u2013 Aug 2025" },
   { company: "Scarlett Nova", role: "AI Engineer", focus: "AI Readiness Assessment", industry: "Artificial Intelligence", dates: "May \u2013 Aug 2026" },
   { company: "VJDS International", role: "Software Engineer", focus: "Bidding & Group Purchasing", industry: "B2B Commerce", dates: "Sept \u2013 Dec 2026" },
+  { company: "University of Guelph", role: "Technical Career Coach", focus: "Résumé & Interview Coaching", industry: "Academia", dates: "Sept 2026 \u2013 Present", current: true },
   { company: "UofG Robotics Team", role: "Software Team Lead", focus: "Rover Obstacle Detection", industry: "Robotics", dates: "Oct 2026 \u2013 Present", current: true },
 ];
