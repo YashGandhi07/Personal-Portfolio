@@ -206,4 +206,3 @@ To enable generated chat responses in production, run `vercel env add ANTHROPIC_
 
 - Fonts are distributed under the licenses in [`src/app/fonts/LICENSES.txt`](src/app/fonts/LICENSES.txt).
 - The hardware viewer includes [Three.js](https://threejs.org), used under the MIT License.
-- Parts of this site were built with AI assistance.

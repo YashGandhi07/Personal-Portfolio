@@ -179,7 +179,7 @@ export const projects: Project[] = [
   {
     name: "NORTHFLINT",
     description:
-      "Hardware intelligence platform streaming live CPU, memory, and NVIDIA GPU usage from paired macOS and Windows devices to a Next.js dashboard, with a multithreaded C++20 benchmarking engine and statistical testing to separate real performance changes from noise.",
+      "Hardware intelligence platform with a C++20 CPU benchmark engine, live CPU and memory readings on a Next.js dashboard, and statistical testing to separate real performance changes from noise. Tested on macOS and Linux.",
     tags: ["C++20", "FastAPI", "PostgreSQL", "Next.js"],
     repo: "https://github.com/YashGandhi07/Hardware-Intelligence-Platform",
     demo: { label: "Explore a CPU and GPU in 3D", href: "/hardware.html" },
@@ -187,7 +187,7 @@ export const projects: Project[] = [
   {
     name: "LYRA",
     description:
-      "Autonomous on-device AI assistant for iPhone and Mac that handles voice commands, automates daily tasks, and delivers personalized briefings, with a 340 ms median request-processing time and no external AI services.",
+      "Prototype on-device AI assistant for iPhone and Mac that understands requests, checks them before anything can happen, and prepares briefings. Requests take a median of 340 ms on a Mac, with no external AI services. Actions are simulated.",
     tags: ["Swift", "SwiftUI", "Foundation Models", "App Intents"],
     repo: "https://github.com/YashGandhi07/LYRA",
   },
@@ -201,8 +201,8 @@ export const projects: Project[] = [
   {
     name: "Stock-Direction Predictor",
     description:
-      "A leakage-safe ML pipeline (21 ticker×horizon models, walk-forward CV) benchmarked against a naive baseline. Full-stack app on Next.js, PostgreSQL, and Vercel with a key-gated API.",
-    tags: ["Next.js", "PostgreSQL", "Vercel", "Walk-forward CV"],
+      "A leakage-safe ML pipeline (21 ticker×horizon models, walk-forward CV) benchmarked against a naive baseline. Full-stack app with a JavaScript dashboard, PostgreSQL, and a key-gated API on Vercel.",
+    tags: ["Python", "PostgreSQL", "Vercel", "Walk-forward CV"],
   },
 ];
 
